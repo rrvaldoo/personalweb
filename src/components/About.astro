@@ -1,0 +1,80 @@
+---
+const skills = [
+  "Design Dashboard",
+  "Business Intelligence",
+  "Analytical Thinking",
+  "Business Process Engineering",
+  "Team Management",
+  "Communication",
+];
+
+const tools = [
+  "Python",
+  "SQL",
+  "Looker Studio",
+  "Virtual Paradigm",
+  "SAP",
+  "Microsoft Office",
+];
+---
+
+<section id="about" class="wrap border-t border-[var(--color-rule)] py-20 md:py-28">
+  <div class="grid grid-cols-1 gap-12 md:grid-cols-12">
+    <div class="md:col-span-5">
+      <p class="font-mono text-xs uppercase tracking-widest text-[var(--color-accent)]">
+        About
+      </p>
+      <h2 class="mt-2 font-display text-3xl font-semibold sm:text-4xl">
+        Background
+      </h2>
+      <p class="mt-5 max-w-md text-sm leading-relaxed text-[var(--color-ink)]/75">
+        Strong analytical thinking, effective team communication, and
+        collaborative problem-solving — backed by a solid academic foundation
+        at Telkom University and an active pursuit of real-world experience
+        in data and business process work.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 gap-10 sm:grid-cols-2 md:col-span-7">
+      <div>
+        <p class="font-mono text-[11px] uppercase tracking-widest text-[var(--color-ink)]/50">
+          Skill Set
+        </p>
+        <ul class="mt-4 space-y-2.5 border-t border-[var(--color-rule)] pt-4">
+          {
+            skills.map((skill, i) => (
+              <li class="flex items-baseline gap-3 text-sm text-[var(--color-ink)]/80">
+                <span class="font-mono text-[10px] text-[var(--color-ink)]/35">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                {skill}
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <div>
+        <p class="font-mono text-[11px] uppercase tracking-widest text-[var(--color-ink)]/50">
+          Tools
+        </p>
+        <ul class="mt-4 space-y-2.5 border-t border-[var(--color-rule)] pt-4">
+          {
+            tools.map((tool, i) => (
+              <li class="flex items-baseline gap-3 text-sm text-[var(--color-ink)]/80">
+                <span class="font-mono text-[10px] text-[var(--color-ink)]/35">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                {tool}
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <p class="mt-14 text-right font-mono text-xs italic text-[var(--color-ink)]/40">
+    "With great power comes great responsibility."
+  </p>
+</section>

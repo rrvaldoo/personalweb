@@ -1,0 +1,121 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { Image } from "astro:assets";
+import { categoryMeta } from "../lib/categories";
+
+interface Props {
+  project: CollectionEntry<"projects">;
+}
+
+const { project } = Astro.props;
+const { data } = project;
+const meta = categoryMeta[data.category];
+const primaryLink = data.live_link ?? data.repo_link ?? undefined;
+---
+
+<article class="group border border-[var(--color-rule)] transition-colors hover:border-[var(--color-accent)]">
+  {
+    primaryLink && (
+      <a
+        href={primaryLink}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="block overflow-hidden border-b border-[var(--color-rule)]"
+      >
+        <Image
+          src={data.image_urls[0]}
+          alt={data.title}
+          width={900}
+          height={675}
+          class="aspect-[4/3] w-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.03]"
+        />
+      </a>
+    )
+  }
+  {
+    !primaryLink && (
+      <div class="overflow-hidden border-b border-[var(--color-rule)]">
+        <Image
+          src={data.image_urls[0]}
+          alt={data.title}
+          width={900}
+          height={675}
+          class="aspect-[4/3] w-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.03]"
+        />
+      </div>
+    )
+  }
+
+  <div class="p-5">
+    <div class="flex items-center justify-between font-mono text-[11px] uppercase tracking-widest text-[var(--color-accent)]">
+      <span>{meta.code} · {data.project_type}</span>
+      {data.featured && <span class="text-[var(--color-highlight)]">Featured</span>}
+    </div>
+
+    <h3 class="mt-3 font-display text-xl font-semibold leading-snug">
+      {data.title}
+    </h3>
+
+    <p class="mt-2 text-sm leading-relaxed text-[var(--color-ink)]/70">
+      {data.summary}
+    </p>
+
+    <ul class="mt-4 flex flex-wrap gap-1.5">
+      {
+        data.tech_stack.slice(0, 4).map((tech) => (
+          <li class="border border-[var(--color-rule)] px-2 py-0.5 font-mono text-[10px] text-[var(--color-ink)]/60">
+            {tech}
+          </li>
+        ))
+      }
+    </ul>
+
+    <details class="group/case mt-4">
+      <summary class="cursor-pointer list-none font-mono text-xs text-[var(--color-ink)]/60 [&::-webkit-details-marker]:hidden">
+        <span class="link-underline group-open/case:hidden">Read the case ↓</span>
+        <span class="link-underline hidden group-open/case:inline">Close ↑</span>
+      </summary>
+      <div class="mt-3 space-y-2.5 border-t border-[var(--color-rule)] pt-3 text-xs leading-relaxed text-[var(--color-ink)]/70">
+        <p>
+          <span class="font-mono text-[10px] uppercase tracking-wide text-[var(--color-accent)]">Problem — </span>
+          {data.problem}
+        </p>
+        <p>
+          <span class="font-mono text-[10px] uppercase tracking-wide text-[var(--color-accent)]">Approach — </span>
+          {data.approach}
+        </p>
+        <p>
+          <span class="font-mono text-[10px] uppercase tracking-wide text-[var(--color-accent)]">Result — </span>
+          {data.result}
+        </p>
+      </div>
+    </details>
+
+    {
+      (data.live_link || data.repo_link) && (
+        <div class="mt-4 flex items-center gap-5 border-t border-[var(--color-rule)] pt-4 font-mono text-xs">
+          {data.live_link && (
+          <a
+            href={data.live_link}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="link-underline text-[var(--color-ink)]/80 hover:text-[var(--color-ink)]"
+          >
+            Live ↗
+          </a>
+        )}
+        {data.repo_link && (
+          <a
+            href={data.repo_link}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="link-underline text-[var(--color-ink)]/80 hover:text-[var(--color-ink)]"
+          >
+            Code ↗
+          </a>
+        )}
+        </div>
+      )
+    }
+  </div>
+</article>

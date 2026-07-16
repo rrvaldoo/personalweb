@@ -1,0 +1,97 @@
+[
+  {
+    "id": "global-superstore-analytics",
+    "title": "Global Superstore Analytics",
+    "category": "bi-dashboard",
+    "year": null,
+    "project_type": "Individual",
+    "summary": "Linked Looker Studio dashboards covering retail sales performance and shipping/logistics operations.",
+    "problem": "Global retail sales and profitability data spanning multiple product categories and shipping methods needed a clear way to spot revenue drivers and operational bottlenecks.",
+    "approach": "Built two linked Looker Studio dashboards: a Sales Overview breaking down revenue, profit margin, and discount impact by category, sub-category, and region, plus a Shipping Performance view tracking ship mode, delivery time, and return rate.",
+    "result": "Found that technology products carry the highest profit margins while furniture carries disproportionately high operational costs, and pinpointed standard-class shipping delays and return-rate anomalies as the key logistics bottlenecks \u2014 supporting data-driven discount and shipping-method decisions.",
+    "tech_stack": [
+      "Looker Studio"
+    ],
+    "tools": [],
+    "image_urls": [
+      "images/superstore-sales.png",
+      "images/superstore-shipping.png"
+    ],
+    "live_link": "https://datastudio.google.com/u/0/reporting/e508d44d-e8f0-4076-9e68-38555eaa3d9c/page/WHPkF?s=ih1yizhP2CA",
+    "repo_link": null,
+    "featured": true
+  },
+  {
+    "id": "climate-disaster-risk-analytics",
+    "title": "Climate & Disaster Risk Analytics",
+    "category": "bi-dashboard",
+    "year": null,
+    "project_type": "Individual",
+    "summary": "Geospatial dashboard on the 2018 Kerala floods, paired with a two-decade view of India-wide rainfall trends.",
+    "problem": "Understanding whether the humanitarian toll of the 2018 Kerala floods was driven by rainfall volume alone, and whether India's broader monsoon patterns show a similar climate-vulnerability trend.",
+    "approach": "Built a geospatial vulnerability dashboard combining rainfall, fatality, and early-warning data for Kerala, plus a companion dashboard tracking two decades of India-wide rainfall intensity and regional variation.",
+    "result": "Kerala's impact was driven more by high regional vulnerability and a 42.6% missed early-warning rate than by rainfall volume itself, while the India-wide view showed increasingly erratic rainfall intensity deepening climate vulnerability nationally.",
+    "tech_stack": [
+      "Looker Studio",
+      "Google Maps (geospatial layer)"
+    ],
+    "tools": [],
+    "image_urls": [
+      "images/climate-kerala.png",
+      "images/climate-india.png"
+    ],
+    "live_link": "https://datastudio.google.com/u/0/reporting/ef531637-0eb1-462a-8179-4a7480f776b1/page/p_2djk6hv5zd?s=qLTzYOjrLVk",
+    "repo_link": null,
+    "featured": true
+  },
+  {
+    "id": "jobseeker-nlp-matching",
+    "title": "Jobseeker \u2014 NLP Job Matching Platform",
+    "category": "predictive-model",
+    "year": null,
+    "project_type": "Team",
+    "summary": "Natural-language job search platform powered by an Indonesian BERT model.",
+    "problem": "Job seekers often can't express what they're looking for within the rigid keyword filters typical job boards require.",
+    "approach": "Co-built a Flask-based platform using an Indonesian BERT model to interpret natural search queries, extract key entities, and match listings, with word-embedding-based synonym expansion so results stay relevant even when query wording doesn't exactly match the listing text.",
+    "result": "Delivered a natural-language job search tool aimed at lowering barriers to job information access, aligned with SDG 8.5 / 8.6 (decent work, particularly for youth and first-time job seekers).",
+    "tech_stack": [
+      "Python",
+      "Flask",
+      "IndoBERT (NLP)",
+      "Word Embeddings"
+    ],
+    "tools": [],
+    "image_urls": [
+      "images/jobseeker-ui.png"
+    ],
+    "live_link": null,
+    "repo_link": "https://github.com/rrvaldoo/EDM-JobSeeker",
+    "featured": true
+  },
+  {
+    "id": "salary-prediction-dashboard",
+    "title": "Salary Analysis & Prediction Dashboard",
+    "category": "predictive-model",
+    "year": null,
+    "project_type": "Team",
+    "summary": "End-to-end ML pipeline in Streamlit comparing salary prediction models with interactive exploration.",
+    "problem": "Job seekers and analysts lack an easy way to explore historical wage trends or estimate a fair salary given role, experience, and company profile.",
+    "approach": "Built an end-to-end ML pipeline in Streamlit: K-Means clustering for exploratory analysis, a Linear Regression model specialized for Data Scientist roles, and a Random Forest Regressor (tuned via GridSearchCV) covering all roles, with interactive Plotly visualizations.",
+    "result": "Random Forest outperformed the specialized Linear Regression model (R\u00b2 0.247 vs 0.227, MAE ~$34.8K vs ~$40.1K), and the tool lets users generate a data-driven salary estimate \u2014 e.g. ~$109,843 for a mid-level Data Scientist \u2014 by adjusting job title, experience, company size, and remote ratio.",
+    "tech_stack": [
+      "Python",
+      "Streamlit",
+      "Scikit-learn",
+      "Plotly"
+    ],
+    "tools": [],
+    "image_urls": [
+      "images/salary-boxplot.png",
+      "images/salary-model-eval.png",
+      "images/salary-predictor-ui.png"
+    ],
+    "live_link": null,
+    "repo_link": "https://github.com/rrvaldoo/Project-Tubes-Data-Mining",
+    "featured": false
+  }
+]

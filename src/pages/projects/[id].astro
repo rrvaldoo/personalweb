@@ -1,0 +1,67 @@
+---
+import { getCollection, type CollectionEntry } from "astro:content";
+import { Image } from "astro:assets";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { categoryMeta } from "../../lib/categories";
+
+export async function getStaticPaths() {
+  const projects = await getCollection("projects");
+  return projects.map((project) => ({
+    params: { id: project.data.id },
+    props: { project },
+  }));
+}
+
+interface Props {
+  project: CollectionEntry<"projects">;
+}
+
+const { project } = Astro.props;
+const { data } = project;
+const meta = categoryMeta[data.category];
+---
+
+<BaseLayout title={`${data.title} — Muhammad Caesar Rivaldo`} description={data.summary}>
+  <main class="wrap py-16 md:py-24">
+    <a href="/#work" class="link-underline font-mono text-xs text-[var(--color-ink)]/60 hover:text-[var(--color-ink)]">
+      ← Back to work
+    </a>
+
+    <div class="mt-6 flex items-center gap-3 font-mono text-[11px] uppercase tracking-widest text-[var(--color-accent)]">
+      <span>{meta.code} · {data.project_type}</span>
+      {data.featured && <span class="text-[var(--color-highlight)]">Featured</span>}
+    </div>
+
+    <h1 class="mt-3 max-w-3xl font-display text-4xl font-semibold leading-tight sm:text-5xl">
+      {data.title}
+    </h1>
+
+    <p class="mt-4 max-w-2xl text-base leading-relaxed text-[var(--color-ink)]/75">
+      {data.summary}
+    </p>
+
+    <div class="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2">
+      {
+        data.image_urls.map((img) => (
+          <Image
+            src={img}
+            alt={data.title}
+            width={900}
+            height={675}
+            class="aspect-[4/3] w-full border border-[var(--color-rule)] object-cover"
+          />
+        ))
+      }
+    </div>
+
+    <div class="mt-12 grid grid-cols-1 gap-10 border-t border-[var(--color-rule)] pt-10 md:grid-cols-3">
+      <div>
+        <p class="font-mono text-[11px] uppercase tracking-wide text-[var(--color-accent)]">Problem</p>
+        <p class="mt-2 text-sm leading-relaxed text-[var(--color-ink)]/75">{data.problem}</p>
+      </div>
+      <div>
+        <p class="font-mono text-[11px] uppercase tracking-wide text-[var(--color-accent)]">Approach</p>
+        <p class="mt-2 text-sm leading-relaxed text-[var(--color-ink)]/75">{data.approach}</p>
+      </div>
+      <div>
+        <p class="font-mono text-[11px] uppercase tracking-wide text-[var(--color-accent)]

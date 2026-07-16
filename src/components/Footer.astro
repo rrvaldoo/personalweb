@@ -1,0 +1,56 @@
+---
+const links = [
+  { label: "Email", href: "mailto:rrvaldoo16@gmail.com", value: "rrvaldoo16@gmail.com" },
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/caesar-rivaldo", value: "linkedin.com/in/caesar-rivaldo" },
+  { label: "Github", href: "https://github.com/rrvaldoo", value: "github.com/rrvaldoo" },
+];
+const year = new Date().getFullYear();
+---
+
+<footer id="contact" class="border-t border-[var(--color-rule)] bg-[var(--color-ink)] text-[var(--color-paper)]">
+  <div class="wrap py-16 md:py-20">
+    <p class="font-mono text-xs uppercase tracking-widest text-[var(--color-paper)]/50">
+      Reach Me Out
+    </p>
+    <h2 class="mt-3 max-w-xl font-display text-3xl font-semibold leading-tight sm:text-4xl">
+      Let's talk data, BI, or the next project.
+    </h2>
+
+    <ul class="mt-10 flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:gap-10">
+      {
+        links.map((link) => (
+          <li>
+            <p class="font-mono text-[11px] uppercase tracking-widest text-[var(--color-paper)]/40">
+              {link.label}
+            </p>
+            <a
+              href={link.href}
+              target={link.label !== "Email" ? "_blank" : undefined}
+              rel="noopener noreferrer"
+              class="link-underline mt-1 inline-block font-mono text-sm"
+            >
+              {link.value}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+
+    <div class="mt-14 flex items-center justify-between border-t border-[var(--color-paper)]/15 pt-6 font-mono text-[11px] text-[var(--color-paper)]/40">
+      <p>© {year} Muhammad Caesar Rivaldo</p>
+      <a href="#top" class="link-underline hover:text-[var(--color-paper)]/70">
+        Back to top ↑
+      </a>
+    </div>
+  </div>
+</footer>
+
+<style>
+  /* The shared .link-underline utility uses --color-accent, which is a dark
+     muted teal — too low-contrast on this dark footer background. Scoping a
+     local override here swaps it for the warmer highlight color instead,
+     without touching the global token used everywhere else. */
+  footer {
+    --color-accent: var(--color-highlight);
+  }
+</style>

@@ -1,0 +1,33 @@
+---
+const links = [
+  { href: "#work", label: "Work" },
+  { href: "#about", label: "About" },
+  { href: "#contact", label: "Contact" },
+];
+---
+
+<header class="sticky top-0 z-50 border-b border-[var(--color-rule)] bg-[var(--color-paper)]/90 backdrop-blur-sm">
+  <nav class="wrap flex h-16 items-center justify-between">
+    <a
+      href="#top"
+      class="font-mono text-sm tracking-tight text-[var(--color-ink)]"
+    >
+      M. Caesar Rivaldo
+    </a>
+
+    <ul class="flex items-center gap-8">
+      {
+        links.map((link) => (
+          <li>
+            <a
+              href={link.href}
+              class="link-underline font-mono text-sm text-[var(--color-ink)]/80 transition-colors hover:text-[var(--color-ink)]"
+            >
+              {link.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+</header>

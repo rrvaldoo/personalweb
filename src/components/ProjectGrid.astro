@@ -1,0 +1,30 @@
+---
+import { getCollection } from "astro:content";
+import ProjectCard from "./ProjectCard.astro";
+
+const projects = await getCollection("projects");
+// Featured projects surface first; stable order preserved within each group.
+const sorted = [...projects].sort(
+  (a, b) => Number(b.data.featured) - Number(a.data.featured)
+);
+---
+
+<section id="work" class="wrap py-20 md:py-28">
+  <div class="flex items-end justify-between border-b border-[var(--color-rule)] pb-6">
+    <div>
+      <p class="font-mono text-xs uppercase tracking-widest text-[var(--color-accent)]">
+        Selected Work
+      </p>
+      <h2 class="mt-2 font-display text-3xl font-semibold sm:text-4xl">
+        Project Portfolio
+      </h2>
+    </div>
+    <p class="hidden font-mono text-xs text-[var(--color-ink)]/50 sm:block">
+      {projects.length} projects
+    </p>
+  </div>
+
+  <div class="mt-10 grid grid-cols-1 gap-10 md:grid-cols-2 md:gap-8">
+    {sorted.map((project) => <ProjectCard project={project} />)}
+  </div>
+</section>
