@@ -68,5 +68,30 @@ const meta = categoryMeta[data.category];
         <p class="mt-2 text-sm leading-relaxed text-[var(--color-ink)]/75">{data.result}</p>
       </div>
     </div>
+
+    <div class="mt-10 flex flex-wrap items-center justify-between gap-6 border-t border-[var(--color-rule)] pt-8">
+      <ul class="flex flex-wrap gap-1.5">
+        {
+          data.tech_stack.map((tech) => (
+            <li class="border border-[var(--color-rule)] px-2 py-0.5 font-mono text-[10px] text-[var(--color-ink)]/60">
+              {tech}
+            </li>
+          ))
+        }
+      </ul>
+
+      <div class="flex items-center gap-5 font-mono text-xs">
+        {data.live_link && (
+          <a href={data.live_link} target="_blank" rel="noopener noreferrer" class="link-underline text-[var(--color-ink)]/80 hover:text-[var(--color-ink)]">
+            Live ↗
+          </a>
+        )}
+        {data.repo_link && (
+          <a href={data.repo_link} target="_blank" rel="noopener noreferrer" class="link-underline text-[var(--color-ink)]/80 hover:text-[var(--color-ink)]">
+            Code ↗
+          </a>
+        )}
+      </div>
+    </div>
   </main>
 </BaseLayout>
